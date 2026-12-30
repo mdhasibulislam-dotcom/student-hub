@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>স্টুডেন্ট হাব — ভর্তি গাইড, জিপিএ ক্যালকুলেটর ও স্টাডি চেকলিস্ট</title>
+<meta name="description" content="বাংলাদেশের শিক্ষার্থীদের জন্য বিশ্ববিদ্যালয় ভর্তি গাইড, জিপিএ ক্যালকুলেটর ও স্টাডি চেকলিস্ট। স্বাধীন প্রকল্প, অফিসিয়াল তথ্য যাচাই করে নিন।">
+<style>
+:root{--teal:#0f766e;--teal-d:#0b5a54;--bg:#f4f8f7;--card:#fff;--ink:#17312e;--mut:#5c7370;--line:#dce9e6;--amber:#f59e0b;--red:#dc2626;--r:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:20;background:var(--teal);color:#fff}
+.hwrap{max-width:1080px;margin:auto;display:flex;align-items:center;gap:16px;padding:12px 16px}
+.logo{font-weight:800;font-size:20px;color:#fff;display:flex;gap:10px;align-items:center}
+.logo b{background:#fff;color:var(--teal);width:34px;height:34px;border-radius:10px;display:grid;place-items:center}
+nav.top{margin-left:auto;display:none;gap:18px}nav.top a{color:#e6fffa;font-weight:600}
+main{max-width:1080px;margin:auto;padding:16px 16px 96px}
+.view{display:none}.view.on{display:block;animation:fade .25s}@keyframes fade{from{opacity:0;transform:translateY(4px)}}
+.hero{background:linear-gradient(135deg,var(--teal),#14b8a6);color:#fff;border-radius:20px;padding:28px 22px;margin:8px 0 18px}
+.hero h1{margin:0 0 8px;font-size:clamp(26px,6vw,42px);line-height:1.2}.hero p{margin:0 0 16px;opacity:.95;max-width:640px}
+.btn{display:inline-block;background:var(--teal);color:#fff;border:0;border-radius:12px;padding:12px 20px;font-weight:700;cursor:pointer;font-size:16px;min-height:44px}
+.btn:hover{background:var(--teal-d);text-decoration:none}.btn.light{background:#fff;color:var(--teal)}.btn.ghost{background:#e6f4f1;color:var(--teal-d)}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}nav.top{display:flex}main{padding-bottom:40px}}
+@media(min-width:960px){.grid3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card h3{margin:4px 0 6px}.mut{color:var(--mut)}.small{font-size:14px}
+.chip{display:inline-block;background:#e6f4f1;color:var(--teal-d);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
+.warn{background:#fffbeb;border:1px solid #fde68a;border-radius:var(--r);padding:14px 18px;margin:14px 0}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff;min-height:44px}
+label{font-weight:700;display:block;margin:12px 0 6px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;cursor:pointer;font:inherit;font-weight:600;min-height:40px}
+.filters button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:20}
+.bottomnav a{flex:1;text-align:center;padding:8px 2px 10px;color:var(--mut);font-size:12px;font-weight:700}
+.bottomnav a span{display:block;font-size:20px;line-height:1.2}.bottomnav a.on{color:var(--teal)}
+@media(min-width:640px){.bottomnav{display:none}}
+.bar{height:12px;background:#e6f4f1;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);transition:width .3s}
+.task{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}
+.task input{width:22px;height:22px;min-height:0}.task .done{text-decoration:line-through;color:var(--mut)}
+.task button{margin-left:auto;border:0;background:#fee2e2;color:var(--red);border-radius:10px;padding:8px 12px;cursor:pointer;font-weight:700}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.err{color:var(--red);font-weight:600}.ok{color:var(--teal-d);font-weight:700}
+.result{font-size:34px;font-weight:800;color:var(--teal)}
+footer{max-width:1080px;margin:auto;padding:24px 16px 110px;color:var(--mut);font-size:14px}
+ol li,ul li{margin:6px 0}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+<a class="logo" href="#home"><b>শি</b> স্টুডেন্ট হাব</a>
+<nav class="top" aria-label="প্রধান মেনু">
+<a href="#home">হোম</a><a href="#admission">ভর্তি গাইড</a><a href="#gpa">জিপিএ</a><a href="#checklist">চেকলিস্ট</a><a href="#about">সম্পর্কে</a><a href="#contact">যোগাযোগ</a>
+</nav></div></header>
+
+<main>
+<!-- HOME -->
+<section class="view" id="view-home">
+<div class="hero"><h1>ভর্তির সব তথ্য, এক জায়গায় সহজ বাংলায়</h1>
+<p>বিশ্ববিদ্যালয় ভর্তি গাইড, জিপিএ ক্যালকুলেটর আর স্টাডি চেকলিস্ট — মোবাইলেই, লগইন ছাড়াই।</p>
+<a class="btn light" href="#admission">ভর্তি গাইড দেখুন</a></div>
+<div class="grid grid3">
+<div class="card"><span class="chip">ভর্তি</span><h3>ভর্তি গাইড</h3><p class="mut">যোগ্যতা, আবেদনের ধাপ আর অফিসিয়াল লিংক একসাথে।</p><a href="#admission">গাইড খুঁজুন →</a></div>
+<div class="card"><span class="chip">টুল</span><h3>জিপিএ ক্যালকুলেটর</h3><p class="mut">বিষয়ভিত্তিক পয়েন্ট দিয়ে নিজের জিপিএ হিসাব করুন।</p><a href="#gpa">হিসাব করুন →</a></div>
+<div class="card"><span class="chip">পরিকল্পনা</span><h3>স্টাডি চেকলিস্ট</h3><p class="mut">প্রতিদিনের পড়ার কাজ গুছিয়ে রাখুন, অগ্রগতি দেখুন।</p><a href="#checklist">চেকলিস্ট খুলুন →</a></div>
+</div>
+<h2>সাম্প্রতিক গাইড</h2><div class="grid" id="home-guides"></div>
+<div class="warn"><strong>মনে রাখুন:</strong> স্টুডেন্ট হাব একটি স্বাধীন প্রকল্প, কোনো বিশ্ববিদ্যালয়ের অফিসিয়াল ওয়েবসাইট নয়। আবেদনের আগে প্রতিটি তথ্য সংশ্লিষ্ট বিশ্ববিদ্যালয়ের অফিসিয়াল নোটিশে যাচাই করে নিন।</div>
+</section>
+
+<!-- ADMISSION LIST -->
+<section class="view" id="view-admission">
+<h1>ভর্তি গাইড</h1>
+<label for="q">বিশ্ববিদ্যালয় খুঁজুন</label>
+<input id="q" type="search" placeholder="যেমন: ঢাকা, রাজশাহী, জাহাঙ্গীরনগর…" autocomplete="off">
+<div class="filters" id="filters" role="group" aria-label="অঞ্চল অনুযায়ী ছাঁকনি"></div>
+<div class="grid" id="guide-list"></div>
+<p class="mut" id="empty" hidden>কোনো গাইড পাওয়া যায়নি। অন্য নামে খুঁজে দেখুন।</p>
+</section>
+
+<!-- GUIDE DETAILS -->
+<section class="view" id="view-guide"><div id="guide-detail"></div></section>
+
+<!-- GPA -->
+<section class="view" id="view-gpa">
+<h1>জিপিএ ক্যালকুলেটর</h1>
+<p class="mut">প্রতিটি বিষয়ের গ্রেড পয়েন্ট (০–৫.০০) দিন। চাইলে ক্রেডিট/ওজনও দিতে পারেন; না দিলে সব বিষয় সমান ওজনে হিসাব হবে।</p>
+<div class="card"><div id="gpa-rows"></div>
+<div class="row" style="margin-top:14px">
+<button class="btn ghost" id="gpa-add" type="button">+ বিষয় যোগ করুন</button>
+<button class="btn" id="gpa-calc" type="button">জিপিএ হিসাব করুন</button></div>
+<p class="err" id="gpa-err" role="alert"></p>
+<div id="gpa-out" aria-live="polite"></div>
+<p class="small mut">পদ্ধতি: জিপিএ = Σ(পয়েন্ট × ওজন) ÷ Σওজন। বোর্ড/বিশ্ববিদ্যালয়ের নিজস্ব নিয়ম (যেমন চতুর্থ বিষয়ের হিসাব) এখানে ধরা হয়নি — অফিসিয়াল নিয়ম দেখে নিন।</p></div>
+</section>
+
+<!-- CHECKLIST -->
+<section class="view" id="view-checklist">
+<h1>স্টাডি চেকলিস্ট</h1>
+<div class="card"><div class="row" style="align-items:center"><strong id="prog-text">অগ্রগতি</strong></div>
+<div class="bar" style="margin:10px 0"><i id="prog-bar" style="width:0%"></i></div>
+<form id="task-form"><label for="task-input">নতুন কাজ</label>
+<div class="row"><input id="task-input" placeholder="যেমন: পদার্থবিজ্ঞান — ভেক্টর MCQ ৫০টা" maxlength="120">
+<button class="btn" style="flex:0 0 auto" type="submit">যোগ করুন</button></div></form>
+<p class="err" id="task-err" role="alert"></p>
+<div id="task-list"></div>
+<p class="small mut">চেকলিস্ট এই ডিভাইসের ব্রাউজারেই (localStorage) সংরক্ষিত থাকে, কোনো সার্ভারে যায় না।</p></div>
+</section>
+
+<!-- ABOUT -->
+<section class="view" id="view-about">
+<h1>আমাদের সম্পর্কে</h1>
+<div class="card"><h3>লক্ষ্য</h3>
+<p>বাংলাদেশের HSC ও বিশ্ববিদ্যালয়-ভর্তি পরীক্ষার্থীদের জন্য নির্ভরযোগ্য, সহজ বাংলায় ভর্তি-তথ্য, দরকারি ছাত্র-টুল আর যাচাই করা রিসোর্স এক জায়গায় পৌঁছে দেওয়া।</p>
+<h3>কীভাবে তথ্য যাচাই করি</h3>
+<ul><li>প্রতিটি গাইডে অফিসিয়াল উৎসের লিংক ও শেষ যাচাইয়ের তারিখ থাকে।</li>
+<li>যাচাই না হওয়া তারিখ, ফি বা যোগ্যতা প্রকাশ করা হয় না।</li>
+<li>ভুল দেখলে যোগাযোগ পেজ থেকে জানালে সংশোধন করা হয়।</li></ul>
+<div class="warn"><strong>স্বাধীন প্রকল্প:</strong> স্টুডেন্ট হাব কোনো বিশ্ববিদ্যালয় বা সরকারি প্রতিষ্ঠানের অফিসিয়াল ওয়েবসাইট নয়। চূড়ান্ত সিদ্ধান্তের আগে অফিসিয়াল নোটিশই প্রামাণ্য।</div>
+</div></section>
+
+<!-- CONTACT -->
+<section class="view" id="view-contact">
+<h1>যোগাযোগ</h1>
+<p class="mut">কোনো তথ্য ভুল বা পুরোনো মনে হলে জানান — কোন গাইডে, কী ভুল, সম্ভব হলে অফিসিয়াল লিংকসহ লিখুন।</p>
+<div class="card"><form id="contact-form" novalidate>
+<label for="c-guide">কোন গাইড সম্পর্কে?</label><input id="c-guide" maxlength="100" placeholder="যেমন: ঢাকা বিশ্ববিদ্যালয় গাইড">
+<label for="c-msg">আপনার বার্তা *</label><textarea id="c-msg" rows="5" maxlength="1000" placeholder="ভুল তথ্যটি ও সঠিক তথ্যের উৎস লিখুন…"></textarea>
+<p class="err" id="c-err" role="alert"></p><p class="ok" id="c-ok" aria-live="polite"></p>
+<button class="btn" type="submit">বার্তা পাঠান</button>
+<p class="small mut">এই MVP সংস্করণে বার্তা এই ডিভাইসেই সংরক্ষিত হয়; সার্ভার-ভিত্তিক ফিডব্যাক পরের ধাপে আসবে। ব্যক্তিগত তথ্য (রোল, ফোন নম্বর) পাঠাবেন না।</p>
+</form></div>
+</section>
+</main>
+
+<footer>স্টুডেন্ট হাব — স্বাধীন শিক্ষা-প্রকল্প। তথ্য ব্যবহারের আগে অফিসিয়াল উৎসে যাচাই করুন।</footer>
+
+<nav class="bottomnav" aria-label="মোবাইল মেনু">
+<a href="#home" data-nav="home"><span>⌂</span>হোম</a>
+<a href="#admission" data-nav="admission"><span>🎓</span>ভর্তি</a>
+<a href="#gpa" data-nav="gpa"><span>🧮</span>জিপিএ</a>
+<a href="#checklist" data-nav="checklist"><span>✓</span>চেকলিস্ট</a>
+<a href="#about" data-nav="about"><span>≡</span>আরও</a>
+</nav>
+
+<script>
+const GUIDES=[
+{id:"du",name:"ঢাকা বিশ্ববিদ্যালয়",region:"ঢাকা",source:"https://www.du.ac.bd",summary:"দেশের প্রাচীনতম বিশ্ববিদ্যালয়; ইউনিটভিত্তিক ভর্তি পরীক্ষা হয়।"},
+{id:"ju",name:"জাহাঙ্গীরনগর বিশ্ববিদ্যালয়",region:"ঢাকা",source:"https://juniv.edu",summary:"সাভারে অবস্থিত আবাসিক বিশ্ববিদ্যালয়; ইউনিটভিত্তিক পরীক্ষা।"},
+{id:"jnu",name:"জগন্নাথ বিশ্ববিদ্যালয়",region:"ঢাকা",source:"https://www.jnu.ac.bd",summary:"ঢাকার সদরঘাট এলাকায়; ইউনিটভিত্তিক ভর্তি পরীক্ষা।"},
+{id:"ru",name:"রাজশাহী বিশ্ববিদ্যালয়",region:"রাজশাহী",source:"https://www.ru.ac.bd",summary:"উত্তরবঙ্গের বড় বিশ্ববিদ্যালয়; ইউনিটভিত্তিক পরীক্ষা।"},
+{id:"cu",name:"চট্টগ্রাম বিশ্ববিদ্যালয়",region:"চট্টগ্রাম",source:"https://cu.ac.bd",summary:"হাটহাজারীতে অবস্থিত; ইউনিটভিত্তিক ভর্তি পরীক্ষা।"},
+{id:"sust",name:"শাহজালাল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়",region:"সিলেট",source:"https://www.sust.edu",summary:"বিজ্ঞান ও প্রযুক্তি-কেন্দ্রিক; ইউনিটভিত্তিক পরীক্ষা।"},
+{id:"ku",name:"খুলনা বিশ্ববিদ্যালয়",region:"খুলনা",source:"https://ku.ac.bd",summary:"খুলনায় অবস্থিত; ইউনিটভিত্তিক ভর্তি পরীক্ষা।"},
+{id:"cou",name:"কুমিল্লা বিশ্ববিদ্যালয়",region:"কুমিল্লা",source:"https://www.cou.ac.bd",summary:"কুমিল্লায় অবস্থিত; ইউনিটভিত্তিক ভর্তি পরীক্ষা।"}
+];
+const $=s=>document.querySelector(s);
+function guideCard(g){return `<article class="card"><span class="chip">${g.region}</span>
+<h3>${g.name}</h3><p class="mut">${g.summary}</p>
+<p class="small mut">নমুনা গাইড — তথ্য যাচাই বাকি</p>
+<a href="#guide/${g.id}">বিস্তারিত দেখুন →</a></article>`}
+$("#home-guides").innerHTML=GUIDES.slice(0,4).map(guideCard).join("");
+let region="সব";
+const regions=["সব",...new Set(GUIDES.map(g=>g.region))];
+$("#filters").innerHTML=regions.map(r=>`<button type="button" data-r="${r}" class="${r==="সব"?"on":""}">${r}</button>`).join("");
+function renderGuides(){
+ const q=$("#q").value.trim();
+ const list=GUIDES.filter(g=>(region==="সব"||g.region===region)&&(!q||g.name.includes(q)||g.region.includes(q)));
+ $("#guide-list").innerHTML=list.map(guideCard).join("");
+ $("#empty").hidden=list.length>0;
+}
+$("#q").addEventListener("input",renderGuides);
+$("#filters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ region=b.dataset.r;document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("on",x===b));renderGuides();});
+renderGuides();
+
+function renderGuide(id){
+ const g=GUIDES.find(x=>x.id===id)||GUIDES[0];
+ $("#guide-detail").innerHTML=`<a href="#admission">← সব গাইড</a>
+ <h1>${g.name}</h1><span class="chip">${g.region}</span>
+ <div class="warn"><strong>নমুনা গাইড:</strong> এই পেজের কাঠামো দেখানোর জন্য তৈরি। তারিখ, ফি ও যোগ্যতার নির্দিষ্ট তথ্য অফিসিয়াল সার্কুলার যাচাইয়ের পর এখানে বসবে — এখন কোনো সংখ্যা ধরে নেবেন না।</div>
+ <div class="card"><h3>যোগ্যতা</h3><p>সংশ্লিষ্ট শিক্ষাবর্ষের অফিসিয়াল ভর্তি বিজ্ঞপ্তি অনুযায়ী SSC/HSC পাসের বছর, ন্যূনতম GPA ও বিষয়ভিত্তিক শর্ত প্রযোজ্য হবে। আবেদনের আগে বিজ্ঞপ্তিটি মিলিয়ে নিন।</p>
+ <h3>আবেদনের ধাপ</h3><ol>
+ <li>অফিসিয়াল ওয়েবসাইটে ভর্তি বিজ্ঞপ্তি পড়ুন।</li>
+ <li>যোগ্যতা ও ইউনিট/বিষয় পছন্দ ঠিক করুন।</li>
+ <li>অনলাইনে আবেদন ফরম পূরণ করুন ও তথ্য যাচাই করুন।</li>
+ <li>বিজ্ঞপ্তির নির্দেশ অনুযায়ী ফি পরিশোধ করুন।</li>
+ <li>প্রবেশপত্র ডাউনলোড করে পরীক্ষার তারিখ, কেন্দ্র ও নির্দেশনা মিলিয়ে নিন।</li></ol>
+ <h3>অফিসিয়াল উৎস</h3>
+ <p><a href="${g.source}" target="_blank" rel="noopener">${g.source}</a></p>
+ <p class="small mut">শেষ যাচাই: যাচাই বাকি (নমুনা) · তথ্য ভুল মনে হলে <a href="#contact">জানান</a>।</p></div>`;
+}
+/* GPA */
+let gpaN=0;
+function gpaRow(){gpaN++;const d=document.createElement("div");d.className="row";d.style.marginTop="10px";
+ d.innerHTML=`<input aria-label="বিষয়ের নাম" placeholder="বিষয় ${gpaN}" maxlength="40">
+ <input aria-label="গ্রেড পয়েন্ট" type="number" min="0" max="5" step="0.01" placeholder="পয়েন্ট (০–৫)">
+ <input aria-label="ওজন বা ক্রেডিট" type="number" min="0" step="0.5" placeholder="ওজন (ঐচ্ছিক)">`;
+ $("#gpa-rows").appendChild(d);}
+for(let i=0;i<4;i++)gpaRow();
+$("#gpa-add").onclick=()=>{if($("#gpa-rows").children.length<15)gpaRow();};
+$("#gpa-calc").onclick=()=>{
+ const err=$("#gpa-err"),out=$("#gpa-out");err.textContent="";out.innerHTML="";
+ let sum=0,wsum=0,count=0;
+ for(const row of $("#gpa-rows").children){
+  const[,p,w]=row.querySelectorAll("input");
+  if(p.value==="")continue;
+  const point=Number(p.value),weight=w.value===""?1:Number(w.value);
+  if(!Number.isFinite(point)||point<0||point>5){err.textContent="গ্রেড পয়েন্ট ০ থেকে ৫.০০-এর মধ্যে হতে হবে।";return;}
+  if(!Number.isFinite(weight)||weight<=0){err.textContent="ওজন শূন্যের বেশি হতে হবে।";return;}
+  sum+=point*weight;wsum+=weight;count++;
+ }
+ if(!count){err.textContent="অন্তত একটি বিষয়ের পয়েন্ট দিন।";return;}
+ out.innerHTML=`<p>আপনার জিপিএ</p><p class="result">${(sum/wsum).toFixed(2)}</p><p class="mut small">${count}টি বিষয়ের ভিত্তিতে হিসাব করা হয়েছে।</p>`;
+};
+/* Checklist */
+const KEY="studenthub.tasks.v1";
+let tasks=[];try{tasks=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){tasks=[]}
+if(!Array.isArray(tasks))tasks=[];
+function saveTasks(){localStorage.setItem(KEY,JSON.stringify(tasks))}
+function renderTasks(){
+ const done=tasks.filter(t=>t.done).length;
+ $("#prog-text").textContent=tasks.length?`অগ্রগতি: ${done}/${tasks.length} সম্পন্ন`:"অগ্রগতি: এখনো কাজ যোগ করা হয়নি";
+ $("#prog-bar").style.width=tasks.length?(done/tasks.length*100)+"%":"0%";
+ $("#task-list").innerHTML=tasks.map((t,i)=>`<div class="task">
+ <input type="checkbox" data-i="${i}" ${t.done?"checked":""} aria-label="সম্পন্ন চিহ্নিত করুন">
+ <span class="${t.done?"done":""}"></span><button type="button" data-del="${i}">মুছুন</button></div>`).join("");
+ document.querySelectorAll("#task-list .task span").forEach((s,i)=>s.textContent=tasks[i].text);
+}
+$("#task-list").addEventListener("change",e=>{const i=e.target.dataset.i;if(i!==undefined){tasks[i].done=e.target.checked;saveTasks();renderTasks();}});
+$("#task-list").addEventListener("click",e=>{const i=e.target.dataset.del;if(i!==undefined){tasks.splice(i,1);saveTasks();renderTasks();}});
+$("#task-form").addEventListener("submit",e=>{e.preventDefault();
+ const v=$("#task-input").value.trim();
+ if(!v){$("#task-err").textContent="কাজের নাম লিখুন।";return;}
+ $("#task-err").textContent="";tasks.push({text:v,done:false});$("#task-input").value="";saveTasks();renderTasks();});
+renderTasks();
+/* Contact */
+$("#contact-form").addEventListener("submit",e=>{e.preventDefault();
+ const msg=$("#c-msg").value.trim();
+ if(msg.length<10){$("#c-err").textContent="বার্তাটি আরেকটু বিস্তারিত লিখুন (কমপক্ষে ১০ অক্ষর)।";$("#c-ok").textContent="";return;}
+ $("#c-err").textContent="";
+ const box=JSON.parse(localStorage.getItem("studenthub.feedback.v1")||"[]");
+ box.push({guide:$("#c-guide").value.trim(),msg,at:new Date().toISOString()});
+ localStorage.setItem("studenthub.feedback.v1",JSON.stringify(box));
+ $("#c-ok").textContent="ধন্যবাদ! আপনার বার্তা সংরক্ষিত হয়েছে।";e.target.reset();});
+/* Router */
+function route(){
+ const h=(location.hash||"#home").slice(1);
+ const[page,arg]=h.split("/");
+ const valid=["home","admission","guide","gpa","checklist","about","contact"];
+ const p=valid.includes(page)?page:"home";
+ if(p==="guide")renderGuide(arg);
+ document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="view-"+p));
+ document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("on",a.dataset.nav===p||(p==="guide"&&a.dataset.nav==="admission")||(p==="contact"&&a.dataset.nav==="about")));
+ window.scrollTo(0,0);
+}
+addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
