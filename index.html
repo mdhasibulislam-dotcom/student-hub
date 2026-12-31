@@ -164,6 +164,7 @@ function guideCard(g){return `<article class="card"><span class="chip">${g.regio
 <div class="meta"><span class="${g.status}">${g.deadline}</span><span>${g.exam}</span></div>
 <p class="small mut">উৎস: অফিসিয়াল ওয়েবসাইট · শেষ যাচাই: ${VERIFIED}</p>
 <a href="#guide/${g.id}">বিস্তারিত দেখুন</a></article>`}
+let region="সব";const regions=["সব",...new Set(GUIDES.map(g=>g.region))];$("#filters").innerHTML=regions.map(r=>`<button type="button" data-r="${r}" class="${r==="সব"?"on":""}">${r}</button>`).join("");function renderGuides(){const q=$("#q").value.trim();const list=GUIDES.filter(g=>(region==="সব"||g.region===region)&&(!q||g.name.includes(q)||g.region.includes(q)));$("#guide-list").innerHTML=list.map(guideCard).join("");$("#empty").hidden=list.length>0;$("#home-guides").innerHTML=GUIDES.slice(0,4).map(guideCard).join("");}
 $("#q").addEventListener("input",renderGuides);
 $("#filters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  region=b.dataset.r;document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("on",x===b));renderGuides();});
