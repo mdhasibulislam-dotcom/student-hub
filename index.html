@@ -34,7 +34,7 @@ label{font-weight:700;display:block;margin:12px 0 6px}
 .filters button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
 .bottomnav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:20}
 .bottomnav a{flex:1;text-align:center;padding:8px 2px 10px;color:var(--mut);font-size:12px;font-weight:700}
-.bottomnav a span{display:block;font-size:20px;line-height:1.2}.bottomnav a.on{color:var(--teal)}
+.bottomnav a svg{display:block;margin:0 auto 2px;width:22px;height:22px}.ic{width:26px;height:26px;color:var(--teal)}.meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.meta span{background:#f0f7f5;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:14px;font-weight:600}.urgent{background:#fef2f2!important;border-color:#fecaca!important;color:#991b1b}.open{background:#ecfdf5!important;border-color:#a7f3d0!important;color:#065f46}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:10px 6px;text-align:left;vertical-align:top}.bottomnav a.on{color:var(--teal)}
 @media(min-width:640px){.bottomnav{display:none}}
 .bar{height:12px;background:#e6f4f1;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);transition:width .3s}
 .task{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}
@@ -62,11 +62,11 @@ ol li,ul li{margin:6px 0}
 <p>বিশ্ববিদ্যালয় ভর্তি গাইড, জিপিএ ক্যালকুলেটর আর স্টাডি চেকলিস্ট — মোবাইলেই, লগইন ছাড়াই।</p>
 <a class="btn light" href="#admission">ভর্তি গাইড দেখুন</a></div>
 <div class="grid grid3">
-<div class="card"><span class="chip">ভর্তি</span><h3>ভর্তি গাইড</h3><p class="mut">যোগ্যতা, আবেদনের ধাপ আর অফিসিয়াল লিংক একসাথে।</p><a href="#admission">গাইড খুঁজুন →</a></div>
-<div class="card"><span class="chip">টুল</span><h3>জিপিএ ক্যালকুলেটর</h3><p class="mut">বিষয়ভিত্তিক পয়েন্ট দিয়ে নিজের জিপিএ হিসাব করুন।</p><a href="#gpa">হিসাব করুন →</a></div>
-<div class="card"><span class="chip">পরিকল্পনা</span><h3>স্টাডি চেকলিস্ট</h3><p class="mut">প্রতিদিনের পড়ার কাজ গুছিয়ে রাখুন, অগ্রগতি দেখুন।</p><a href="#checklist">চেকলিস্ট খুলুন →</a></div>
+<div class="card"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4 2 9l10 5 10-5-10-5Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg> <span class="chip">ভর্তি</span><h3>ভর্তি গাইড</h3><p class="mut">যোগ্যতা, আবেদনের ধাপ আর অফিসিয়াল লিংক একসাথে।</p><a href="#admission">গাইড খুঁজুন</a></div>
+<div class="card"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg> <span class="chip">টুল</span><h3>জিপিএ ক্যালকুলেটর</h3><p class="mut">বিষয়ভিত্তিক পয়েন্ট দিয়ে নিজের জিপিএ হিসাব করুন।</p><a href="#gpa">হিসাব করুন</a></div>
+<div class="card"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 12l2 2 4-4M9 18h6"/></svg> <span class="chip">পরিকল্পনা</span><h3>স্টাডি চেকলিস্ট</h3><p class="mut">প্রতিদিনের পড়ার কাজ গুছিয়ে রাখুন, অগ্রগতি দেখুন।</p><a href="#checklist">চেকলিস্ট খুলুন</a></div>
 </div>
-<h2>সাম্প্রতিক গাইড</h2><div class="grid" id="home-guides"></div>
+<h2>গুরুত্বপূর্ণ তারিখ — আগে যেগুলো শেষ হচ্ছে</h2><div class="grid" id="home-guides"></div>
 <div class="warn"><strong>মনে রাখুন:</strong> স্টুডেন্ট হাব একটি স্বাধীন প্রকল্প, কোনো বিশ্ববিদ্যালয়ের অফিসিয়াল ওয়েবসাইট নয়। আবেদনের আগে প্রতিটি তথ্য সংশ্লিষ্ট বিশ্ববিদ্যালয়ের অফিসিয়াল নোটিশে যাচাই করে নিন।</div>
 </section>
 
@@ -138,39 +138,32 @@ ol li,ul li{margin:6px 0}
 <footer>স্টুডেন্ট হাব — স্বাধীন শিক্ষা-প্রকল্প। তথ্য ব্যবহারের আগে অফিসিয়াল উৎসে যাচাই করুন।</footer>
 
 <nav class="bottomnav" aria-label="মোবাইল মেনু">
-<a href="#home" data-nav="home"><span>⌂</span>হোম</a>
-<a href="#admission" data-nav="admission"><span>🎓</span>ভর্তি</a>
-<a href="#gpa" data-nav="gpa"><span>🧮</span>জিপিএ</a>
-<a href="#checklist" data-nav="checklist"><span>✓</span>চেকলিস্ট</a>
-<a href="#about" data-nav="about"><span>≡</span>আরও</a>
+<a href="#home" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>হোম</a>
+<a href="#admission" data-nav="admission"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2 9l10 5 10-5-10-5Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg>ভর্তি</a>
+<a href="#gpa" data-nav="gpa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>জিপিএ</a>
+<a href="#checklist" data-nav="checklist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="m9 13 2 2 4-5"/></svg>চেকলিস্ট</a>
+<a href="#about" data-nav="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>আরও</a>
 </nav>
 
 <script>
+const VERIFIED="৩১ ডিসেম্বর ২০২৬";
 const GUIDES=[
-{id:"du",name:"ঢাকা বিশ্ববিদ্যালয়",region:"ঢাকা",source:"https://www.du.ac.bd",summary:"দেশের প্রাচীনতম বিশ্ববিদ্যালয়; ইউনিটভিত্তিক ভর্তি পরীক্ষা হয়।"},
-{id:"ju",name:"জাহাঙ্গীরনগর বিশ্ববিদ্যালয়",region:"ঢাকা",source:"https://juniv.edu",summary:"সাভারে অবস্থিত আবাসিক বিশ্ববিদ্যালয়; ইউনিটভিত্তিক পরীক্ষা।"},
-{id:"jnu",name:"জগন্নাথ বিশ্ববিদ্যালয়",region:"ঢাকা",source:"https://www.jnu.ac.bd",summary:"ঢাকার সদরঘাট এলাকায়; ইউনিটভিত্তিক ভর্তি পরীক্ষা।"},
-{id:"ru",name:"রাজশাহী বিশ্ববিদ্যালয়",region:"রাজশাহী",source:"https://www.ru.ac.bd",summary:"উত্তরবঙ্গের বড় বিশ্ববিদ্যালয়; ইউনিটভিত্তিক পরীক্ষা।"},
-{id:"cu",name:"চট্টগ্রাম বিশ্ববিদ্যালয়",region:"চট্টগ্রাম",source:"https://cu.ac.bd",summary:"হাটহাজারীতে অবস্থিত; ইউনিটভিত্তিক ভর্তি পরীক্ষা।"},
-{id:"sust",name:"শাহজালাল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়",region:"সিলেট",source:"https://www.sust.edu",summary:"বিজ্ঞান ও প্রযুক্তি-কেন্দ্রিক; ইউনিটভিত্তিক পরীক্ষা।"},
-{id:"ku",name:"খুলনা বিশ্ববিদ্যালয়",region:"খুলনা",source:"https://ku.ac.bd",summary:"খুলনায় অবস্থিত; ইউনিটভিত্তিক ভর্তি পরীক্ষা।"},
-{id:"cou",name:"কুমিল্লা বিশ্ববিদ্যালয়",region:"কুমিল্লা",source:"https://www.cou.ac.bd",summary:"কুমিল্লায় অবস্থিত; ইউনিটভিত্তিক ভর্তি পরীক্ষা।"}
+{id:"cou",name:"কুমিল্লা বিশ্ববিদ্যালয়",region:"কুমিল্লা",source:"https://cou-admission.com",summary:"আবেদন চলছে — আজই শেষ দিন।",deadline:"আবেদনের শেষ তারিখ: ৩১ ডিসেম্বর ২০২৬",exam:"পরীক্ষা: ৫–৭ ফেব্রুয়ারি ২০২৭ (ইউনিট অনুযায়ী)",status:"urgent",statusText:"আজ শেষ দিন"},
+{id:"sust",name:"শাহজালাল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় (SUST)",region:"সিলেট",source:"https://admission.sust.edu.bd/",summary:"বিজ্ঞান ও প্রযুক্তি-কেন্দ্রিক বিশ্ববিদ্যালয়।",deadline:"আবেদনের শেষ তারিখ: ২ জানুয়ারি ২০২৭, রাত ১১:৫৯",exam:"A ইউনিট: ১৭ জানুয়ারি ২০২৭, দুপুর ২:৩০–৪:০০ · B ইউনিট: ১৮ জানুয়ারি",status:"open",statusText:"আবেদন চলছে"},
+{id:"gst",name:"গুচ্ছ (GST) ভর্তি",region:"সারাদেশ",source:"https://gstadmission.ac.bd",summary:"এক আবেদনে গুচ্ছভুক্ত বিশ্ববিদ্যালয়গুলোতে ভর্তির সুযোগ।",deadline:"আবেদনের শেষ তারিখ: ১৫ জানুয়ারি ২০২৭, রাত ১১:৫৯",exam:"C: ১৯ মার্চ · B: ২০ মার্চ · A: ২৭ মার্চ ২০২৭, সকাল ১১টা–১২টা",status:"open",statusText:"আবেদন চলছে"},
+{id:"jnu",name:"জগন্নাথ বিশ্ববিদ্যালয়",region:"ঢাকা",source:"https://www.jnu.ac.bd",summary:"ঢাকায় অবস্থিত; ইউনিটভিত্তিক ভর্তি পরীক্ষা।",deadline:"আবেদন শেষ হয়েছে",exam:"A ইউনিট: ১ জানুয়ারি ২০২৭, সকাল ১০টা–১১টা · অন্যান্য ইউনিট: ৮, ১৫, ২২, ২৩ জানুয়ারি",status:"",statusText:"পরীক্ষা আসন্ন"},
+{id:"ju",name:"জাহাঙ্গীরনগর বিশ্ববিদ্যালয়",region:"ঢাকা",source:"https://juniv.edu",summary:"সাভারে অবস্থিত আবাসিক বিশ্ববিদ্যালয়।",deadline:"আবেদন শেষ হয়েছে",exam:"A ইউনিট: ১২–১৩ জানুয়ারি ২০২৭ (শিফট প্রবেশপত্রে) · সব ইউনিট: ১০–২১ জানুয়ারি",status:"",statusText:"পরীক্ষা আসন্ন"},
+{id:"cu",name:"চট্টগ্রাম বিশ্ববিদ্যালয়",region:"চট্টগ্রাম",source:"https://cu.ac.bd",summary:"হাটহাজারীতে অবস্থিত; ইউনিটভিত্তিক ভর্তি পরীক্ষা।",deadline:"আবেদনের শেষ তারিখ: ১০ জানুয়ারি ২০২৭",exam:"A ইউনিট: ৩০ জানুয়ারি ২০২৭ · সব ইউনিট: ২৯ জানুয়ারি–৮ ফেব্রুয়ারি",status:"open",statusText:"আবেদন চলছে"},
+{id:"ku",name:"খুলনা বিশ্ববিদ্যালয়",region:"খুলনা",source:"https://ku.ac.bd",summary:"খুলনায় অবস্থিত; ইউনিটভিত্তিক ভর্তি পরীক্ষা।",deadline:"আবেদনের শেষ তারিখ: ১০ জানুয়ারি ২০২৭",exam:"A ও B ইউনিট: ৪ ফেব্রুয়ারি ২০২৭ · C ও D: ৫ ফেব্রুয়ারি",status:"open",statusText:"আবেদন চলছে"},
+{id:"du",name:"ঢাকা বিশ্ববিদ্যালয়",region:"ঢাকা",source:"https://www.du.ac.bd",summary:"দেশের প্রাচীনতম বিশ্ববিদ্যালয়; ইউনিটভিত্তিক ভর্তি পরীক্ষা।",deadline:"এই সেশনের আবেদন শেষ",exam:"পরীক্ষার তারিখ অফিসিয়াল নোটিশে দেখুন",status:"",statusText:"তথ্য যাচাই করুন"},
+{id:"ru",name:"রাজশাহী বিশ্ববিদ্যালয়",region:"রাজশাহী",source:"https://www.ru.ac.bd",summary:"উত্তরবঙ্গের বড় বিশ্ববিদ্যালয়; ইউনিটভিত্তিক পরীক্ষা।",deadline:"আবেদনের তারিখ অফিসিয়াল নোটিশে দেখুন",exam:"C ইউনিট (বিজ্ঞান): ১৩ ফেব্রুয়ারি ২০২৭",status:"",statusText:"পরীক্ষা আসন্ন"}
 ];
 const $=s=>document.querySelector(s);
-function guideCard(g){return `<article class="card"><span class="chip">${g.region}</span>
+function guideCard(g){return `<article class="card"><span class="chip">${g.region}</span> <span class="chip">${g.statusText}</span>
 <h3>${g.name}</h3><p class="mut">${g.summary}</p>
-<p class="small mut">নমুনা গাইড — তথ্য যাচাই বাকি</p>
-<a href="#guide/${g.id}">বিস্তারিত দেখুন →</a></article>`}
-$("#home-guides").innerHTML=GUIDES.slice(0,4).map(guideCard).join("");
-let region="সব";
-const regions=["সব",...new Set(GUIDES.map(g=>g.region))];
-$("#filters").innerHTML=regions.map(r=>`<button type="button" data-r="${r}" class="${r==="সব"?"on":""}">${r}</button>`).join("");
-function renderGuides(){
- const q=$("#q").value.trim();
- const list=GUIDES.filter(g=>(region==="সব"||g.region===region)&&(!q||g.name.includes(q)||g.region.includes(q)));
- $("#guide-list").innerHTML=list.map(guideCard).join("");
- $("#empty").hidden=list.length>0;
-}
+<div class="meta"><span class="${g.status}">${g.deadline}</span><span>${g.exam}</span></div>
+<p class="small mut">উৎস: অফিসিয়াল ওয়েবসাইট · শেষ যাচাই: ${VERIFIED}</p>
+<a href="#guide/${g.id}">বিস্তারিত দেখুন</a></article>`}
 $("#q").addEventListener("input",renderGuides);
 $("#filters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  region=b.dataset.r;document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("on",x===b));renderGuides();});
@@ -178,9 +171,10 @@ renderGuides();
 
 function renderGuide(id){
  const g=GUIDES.find(x=>x.id===id)||GUIDES[0];
- $("#guide-detail").innerHTML=`<a href="#admission">← সব গাইড</a>
+ $("#guide-detail").innerHTML=`<a href="#admission">সব গাইডে ফিরুন</a>
  <h1>${g.name}</h1><span class="chip">${g.region}</span>
- <div class="warn"><strong>নমুনা গাইড:</strong> এই পেজের কাঠামো দেখানোর জন্য তৈরি। তারিখ, ফি ও যোগ্যতার নির্দিষ্ট তথ্য অফিসিয়াল সার্কুলার যাচাইয়ের পর এখানে বসবে — এখন কোনো সংখ্যা ধরে নেবেন না।</div>
+ <div class="card" style="margin:14px 0"><table><tr><th>আবেদন</th><td>${g.deadline}</td></tr><tr><th>পরীক্ষা</th><td>${g.exam}</td></tr><tr><th>অবস্থা</th><td>${g.statusText}</td></tr></table></div>
+ <div class="warn"><strong>খেয়াল করুন:</strong> তারিখ বদলাতে পারে। আবেদন বা ফি দেওয়ার আগে অফিসিয়াল নোটিশে আবার মিলিয়ে নিন। ফি এখানে দেওয়া হয়নি — অফিসিয়াল পোর্টালেই দেখুন।</div>
  <div class="card"><h3>যোগ্যতা</h3><p>সংশ্লিষ্ট শিক্ষাবর্ষের অফিসিয়াল ভর্তি বিজ্ঞপ্তি অনুযায়ী SSC/HSC পাসের বছর, ন্যূনতম GPA ও বিষয়ভিত্তিক শর্ত প্রযোজ্য হবে। আবেদনের আগে বিজ্ঞপ্তিটি মিলিয়ে নিন।</p>
  <h3>আবেদনের ধাপ</h3><ol>
  <li>অফিসিয়াল ওয়েবসাইটে ভর্তি বিজ্ঞপ্তি পড়ুন।</li>
@@ -190,7 +184,7 @@ function renderGuide(id){
  <li>প্রবেশপত্র ডাউনলোড করে পরীক্ষার তারিখ, কেন্দ্র ও নির্দেশনা মিলিয়ে নিন।</li></ol>
  <h3>অফিসিয়াল উৎস</h3>
  <p><a href="${g.source}" target="_blank" rel="noopener">${g.source}</a></p>
- <p class="small mut">শেষ যাচাই: যাচাই বাকি (নমুনা) · তথ্য ভুল মনে হলে <a href="#contact">জানান</a>।</p></div>`;
+ <p class="small mut">শেষ যাচাই: ${VERIFIED} · তথ্য ভুল মনে হলে <a href="#contact">জানান</a>।</p></div>`;
 }
 /* GPA */
 let gpaN=0;
